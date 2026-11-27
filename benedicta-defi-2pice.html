@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bénédicta – Le Défi 2picé</title>
+<style>
+:root{--c:#d63a1f;--ink:#fff4e6;--cream:#f3e6c4;--green:#1f7a3f;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;color:var(--ink);background:radial-gradient(ellipse at 50% 115%,var(--c) 0,#150606 60%,#050303 100%) fixed;font:16px/1.4 "Trebuchet MS",Verdana,sans-serif;transition:background .8s;display:flex;flex-direction:column;align-items:center}
+.logo{display:inline-block;background:var(--green);border:2px solid var(--cream);border-radius:10px;padding:1px 12px 3px;font:italic 700 1.25rem Georgia,"Times New Roman",serif;color:var(--cream);transform:rotate(-3deg);box-shadow:0 3px 0 #0e3d20}
+.logo.xl{font-size:2rem;padding:4px 22px 6px}
+header,footer{width:100%;max-width:560px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{background:#2a0a0a;color:var(--ink);border:2px solid #7a1d12;border-radius:999px;padding:6px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+nav button.on{background:#e2331b;border-color:#ffb347}
+main{width:100%;max-width:560px;padding:6px 14px 16px;flex:1;text-align:center}
+h1{font:900 2.6rem/1 Impact,"Arial Black",sans-serif;margin:.3em 0;text-transform:uppercase;letter-spacing:1px;text-shadow:0 0 18px #ff5a1f}
+h1 span{color:#ff7a1a}
+h2{font:800 1.6rem/1.15 Impact,"Arial Black",sans-serif;margin:.4em 0}
+button.big,#add{background:linear-gradient(#ff5a1f,#b3170c);color:#fff;border:2px solid #ffb347;border-radius:14px;padding:12px 22px;font:800 1.05rem "Trebuchet MS",sans-serif;cursor:pointer;margin:10px 4px;box-shadow:0 4px 0 #5a0a05}
+button:active{transform:translateY(2px)}
+button:focus-visible,input:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+input{background:#1c0a0a;color:var(--ink);border:2px solid #7a1d12;border-radius:12px;padding:11px 12px;font:inherit;width:60%}
+.row{display:flex;justify-content:center;gap:8px;align-items:center}
+.chip{display:inline-block;background:#2a0a0a;border:2px solid #ff7a1a;border-radius:999px;padding:4px 6px 4px 12px;margin:4px}
+.chip button{background:none;border:0;color:#ff9a6a;cursor:pointer;font-size:1rem}
+.card{background:#1a0707cc;border:2px solid #ff7a1a;border-radius:16px;padding:18px;font-size:1.25rem;box-shadow:0 0 24px #ff3b0055}
+.grid{display:grid;gap:8px;margin:12px 0}
+.grid button{color:#fff;border:2px solid #ffd9a0;border-radius:12px;padding:12px;font:800 1rem "Trebuchet MS",sans-serif;cursor:pointer;text-shadow:0 1px 2px #000;text-align:left;display:flex;justify-content:space-between}
+.lvl{font:900 4rem/1 Impact,sans-serif;text-shadow:0 0 28px #000,0 0 14px var(--c);margin:8px 0}
+.lvl.hot{animation:sh .35s infinite}
+@keyframes sh{0%,100%{transform:translate(0)}25%{transform:translate(2px,-2px)}75%{transform:translate(-2px,2px)}}
+canvas{max-width:100%;height:auto;border:3px solid #ff7a1a;border-radius:14px;background:#140808;touch-action:none;box-shadow:0 0 26px #ff3b0066}
+.hud{display:flex;justify-content:space-between;font-weight:800;margin:6px 4px}
+.pad{display:grid;grid-template-columns:repeat(3,64px);gap:6px;justify-content:center;margin-top:8px}
+.pad button{height:54px;font-size:1.4rem;background:#2a0a0a;color:#fff;border:2px solid #ff7a1a;border-radius:12px}
+.flames{position:fixed;left:0;right:0;bottom:0;height:46px;display:flex;justify-content:space-around;font-size:2rem;pointer-events:none;overflow:hidden}
+.flames i{font-style:normal;animation:fl 1s ease-in-out infinite alternate;transform-origin:bottom}
+.flames i:nth-child(even){animation-delay:.4s}
+@keyframes fl{from{transform:scale(.85) rotate(-4deg)}to{transform:scale(1.2) rotate(4deg)}}
+.corner{position:fixed;top:60px;font-size:2rem;opacity:.5;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.flames i,.lvl.hot{animation:none}}
+[hidden]{display:none!important}
+</style></head>
+<body>
+<span class="corner" style="left:6px">🌶️</span><span class="corner" style="right:6px">🌶️</span>
+<header><span class="logo">Bénédicta</span>
+<nav><button data-t="d" class="on">🔥 Défi</button><button data-t="f">🌶️ Piment volant</button><button data-t="m">🫙 Labyrinthe</button></nav></header>
+<main>
+<section id="s-setup" class="s">
+<span class="logo xl">Bénédicta</span>
+<h1>Le défi <span>2picé</span></h1>
+<p>Ajoutez les participants (2 minimum).</p>
+<div class="row"><input id="nm" placeholder="Prénom" maxlength="14" autocomplete="off"><button id="add">Ajouter</button></div>
+<div id="pl"></div><p id="err" style="color:#ffb347;min-height:1.4em"></p>
+<button id="go" class="big">🔥 Lancer le défi</button>
+</section>
+<section id="s-q" class="s" hidden>
+<span class="logo">Bénédicta</span><h2 id="qn"></h2><p id="qt" class="card"></p>
+<p>Réponds à voix haute, puis les autres votent.</p>
+<button id="qd" class="big">J’ai répondu : place au vote</button>
+</section>
+<section id="s-v" class="s" hidden>
+<span class="logo">Bénédicta</span><h2 id="vn"></h2>
+<p>Quelle sauce mérite <b id="vt"></b> ?</p>
+<div id="vb" class="grid"></div><small id="vp"></small>
+</section>
+<section id="s-r" class="s" hidden>
+<span class="logo xl">Bénédicta</span>
+<div id="rb" class="lvl"></div><h2 id="rt"></h2><p id="rm"></p>
+<p id="rl" style="opacity:.85"></p>
+<button id="nx" class="big">Joueur suivant</button>
+</section>
+<section id="s-fl" class="s" hidden>
+<h2>Le piment volant</h2><div class="hud"><span id="fs">Score : 0</span><span id="fb">Record : 0</span></div>
+<canvas id="fc" width="360" height="520"></canvas>
+<p>Touche l’écran, clique ou appuie sur Espace pour sauter. Esquive les pots de mayo !</p>
+</section>
+<section id="s-mz" class="s" hidden>
+<h2>Le pot gourmand</h2><div class="hud"><span id="ms"></span><span id="ml"></span></div>
+<canvas id="mc" width="360" height="360"></canvas>
+<div class="pad"><span></span><button data-d="u">▲</button><span></span><button data-d="l">◀</button><button data-d="d">▼</button><button data-d="r">▶</button></div>
+<button id="mr" class="big" hidden>Rejouer</button>
+<p>Mange tous les points. Évite les bouteilles d’eau !</p>
+</section>
+</main>
+<footer><span class="logo">Bénédicta</span><small>Le défi 2picé – Hot Ones</small><span class="logo">Bénédicta</span></footer>
+<div class="flames"><i>🔥</i><i>🌶️</i><i>🔥</i><i>🌶️</i><i>🔥</i><i>🌶️</i><i>🔥</i></div>
+<script>
+const $=i=>document.getElementById(i);
+const Q=["Quelle est la pire excuse que tu aies donnée pour arriver en retard ?","Quel est ton plus gros red flag ?","Quel message regrettes-tu d’avoir envoyé à la mauvaise personne ?","Quelle habitude gênante cachez-tu aux autres ?","Quel est le dernier mensonge que tu as raconté ?","Qui, dans ce groupe, serait le pire colocataire, et pourquoi ?","Quel est ton plaisir musical dont tu as honte ?","Quel est ton pire rendez-vous raté ?","Quelle est la chose la plus bizarre que tu aies mangée ?"];
+const LV=[{n:"Niveau 1",t:"Doux",c:"#e8a33d"},{n:"Niveau 2",t:"Épicé",c:"#e8742a"},{n:"Niveau 3",t:"Piquant",c:"#d63a1f"},{n:"Niveau 4",t:"Fort",c:"#a8150f"},{n:"Niveau 5",t:"L’ultime HARD",c:"#5e0606"}];
+const DEF="#d63a1f";
+let P=[],cur=-1,voters=[],votes=[],vi=0,last="s-setup",stop=()=>{};
+const setC=c=>document.documentElement.style.setProperty("--c",c);
+function show(id){stop();stop=()=>{};document.querySelectorAll(".s").forEach(s=>s.hidden=s.id!=id)}
+function dshow(id){last=id;show(id)}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x==b));
+ const t=b.dataset.t;
+ if(t=="d"){setC(last=="s-r"?getComputedStyle(document.documentElement).getPropertyValue("--c"):DEF);show(last)}
+ else{setC(DEF);show(t=="f"?"s-fl":"s-mz");t=="f"?flappy():maze()}
+});
+/* ---- Défi ---- */
+function renderP(){$("pl").innerHTML="";P.forEach((n,i)=>{const s=document.createElement("span");s.className="chip";s.textContent=n+" ";const b=document.createElement("button");b.textContent="✕";b.setAttribute("aria-label","Retirer "+n);b.onclick=()=>{P.splice(i,1);renderP()};s.appendChild(b);$("pl").appendChild(s)})}
+function addP(){const n=$("nm").value.trim();if(!n)return;if(P.includes(n)){$("err").textContent="Ce prénom est déjà dans la liste.";return}P.push(n);$("nm").value="";$("err").textContent="";renderP();$("nm").focus()}
+$("add").onclick=addP;$("nm").onkeydown=e=>{if(e.key=="Enter")addP()};
+$("go").onclick=()=>{if(P.length<2){$("err").textContent="Ajoutez au moins 2 participants.";return}cur=-1;nextQ()};
+function nextQ(){cur=(cur+1)%P.length;setC(DEF);$("qn").textContent="🌶️ "+P[cur]+", à toi !";$("qt").textContent=Q[Math.random()*Q.length|0];dshow("s-q")}
+$("qd").onclick=()=>{voters=P.filter((_,i)=>i!=cur);votes=[];vi=0;askVote()};
+LV.forEach((l,i)=>{const b=document.createElement("button");b.style.background="linear-gradient(90deg,"+l.c+",#1a0505)";b.innerHTML="<span>🌶️ "+l.n+" – "+l.t+"</span><span>"+"🔥".repeat(i+1)+"</span>";b.onclick=()=>{votes.push(i+1);vi++;vi<voters.length?askVote():result()};$("vb").appendChild(b)});
+function askVote(){$("vn").textContent=voters[vi]+", ton vote !";$("vt").textContent=P[cur];$("vp").textContent="Vote "+(vi+1)+" sur "+voters.length;dshow("s-v")}
+function result(){
+ const avg=votes.reduce((a,b)=>a+b,0)/votes.length,lv=Math.min(5,Math.max(1,Math.round(avg))),L=LV[lv-1];
+ setC(L.c);$("rb").textContent="🔥".repeat(lv);$("rb").className="lvl"+(lv>=4?" hot":"");
+ $("rt").textContent=P[cur]+", tu dégustes la sauce "+L.n+" !";
+ $("rm").textContent="Moyenne des votes : "+avg.toFixed(1)+" → "+L.t;
+ $("rl").textContent=voters.map((v,i)=>v+" : "+votes[i]).join("  |  ");
+ dshow("s-r");
+}
+$("nx").onclick=nextQ;
+/* ---- Piment volant ---- */
+function flappy(){
+ const c=$("fc"),x=c.getContext("2d"),W=360,H=520,G=150,PW=56;
+ let y,v,pp,sc,over,on,f,id,best=+($("fb").dataset.b||0);
+ function reset(){y=H/2;v=0;pp=[];sc=0;over=false;on=false;f=0;$("fs").textContent="Score : 0"}
+ function jump(){if(over){reset();return}on=true;v=-6.2}
+ function jar(px,y0,h,top){
+  x.fillStyle="#f3e3b5";x.beginPath();x.roundRect(px,y0,PW,h,8);x.fill();
+  x.fillStyle="#c5201a";x.fillRect(px-4,top?y0+h-16:y0,PW+8,16);
+  if(h>90){const ty=top?y0+h-62:y0+24;x.fillStyle="#1f7a3f";x.fillRect(px+4,ty,PW-8,26);x.fillStyle="#f3e6c4";x.font="italic 700 10px Georgia";x.fillText("Bénédicta",px+7,ty+17)}
+ }
+ function pepper(){
+  x.save();x.translate(80,y);x.rotate(Math.max(-.5,Math.min(.9,v*.06)));
+  if(sc>0){const k=Math.min(sc,15);["#ff3b00","#ff9a00","#ffe14d"].forEach((col,i)=>{const s=(6+k*2.4)*(1-i*.25)*(.85+Math.random()*.3);x.fillStyle=col;x.beginPath();x.moveTo(-8,-7+i*3);x.quadraticCurveTo(-8-s*2,0,-8,7-i*3);x.closePath();x.fill()})}
+  x.fillStyle=sc>8?"#8f0d0d":"#e0201b";x.beginPath();x.ellipse(0,0,15,8,0,0,7);x.fill();
+  x.fillStyle="#2f9e44";x.fillRect(12,-6,7,5);
+  x.fillStyle="#fff";x.fillRect(5,-4,4,4);x.fillStyle="#000";x.fillRect(7,-3,2,2);
+  x.restore();
+ }
+ function loop(){
+  f++;
+  if(on&&!over){
+   v+=.36;y+=v;
+   if(f%Math.max(60,95-sc*2)==1)pp.push({x:W,g:60+Math.random()*(H-G-120),s:0});
+   const sp=2.4+Math.min(sc*.08,2);
+   pp.forEach(p=>{p.x-=sp;if(!p.s&&p.x+PW<66){p.s=1;sc++;$("fs").textContent="Score : "+sc}});
+   pp=pp.filter(p=>p.x>-PW-10);
+   if(y<0||y>H-12)over=true;
+   pp.forEach(p=>{if(93>p.x&&67<p.x+PW&&(y-9<p.g||y+9>p.g+G))over=true});
+   if(over){best=Math.max(best,sc);$("fb").dataset.b=best;$("fb").textContent="Record : "+best}
+  }else if(!on)y=H/2+Math.sin(f/12)*8;
+  x.fillStyle="#140808";x.fillRect(0,0,W,H);
+  pp.forEach(p=>{jar(p.x,-4,p.g+4,true);jar(p.x,p.g+G,H-p.g-G+4,false)});
+  pepper();
+  x.textAlign="center";
+  if(!on){x.fillStyle="#ffd9a0";x.font="800 20px Trebuchet MS";x.fillText("Touche pour sauter",W/2,120)}
+  if(over){x.fillStyle="#000a";x.fillRect(0,170,W,150);x.fillStyle="#ff7a1a";x.font="900 34px Impact";x.fillText("GRILLÉ !",W/2,225);x.fillStyle="#fff";x.font="800 18px Trebuchet MS";x.fillText("Score : "+sc,W/2,258);x.fillText("Touche pour rejouer",W/2,292)}
+  x.textAlign="left";
+  id=requestAnimationFrame(loop);
+ }
+ const kd=e=>{if(e.code=="Space"||e.code=="ArrowUp"){e.preventDefault();jump()}};
+ c.onpointerdown=e=>{e.preventDefault();jump()};
+ document.addEventListener("keydown",kd);
+ stop=()=>{cancelAnimationFrame(id);document.removeEventListener("keydown",kd)};
+ reset();loop();
+}
+/* ---- Labyrinthe ---- */
+function maze(){
+ const c=$("mc"),x=c.getContext("2d"),R=15,C=15,S=24,D={u:[-1,0],d:[1,0],l:[0,-1],r:[0,1]};
+ const wall=(r,q)=>r<=0||q<=0||r>=R-1||q>=C-1||(r%2==0&&q%2==0)||(r%2==0&&q%2==1&&(r*7+q*3)%5==0);
+ let g,pl,bt,dir,nd,sc,eaten,lives,tick,tot,msg,done,timer;
+ function place(){pl={r:13,c:7};bt=[{r:1,c:1},{r:1,c:13},{r:7,c:7}];dir=nd=null}
+ function reset(){g=[];tot=0;for(let r=0;r<R;r++){g[r]=[];for(let q=0;q<C;q++){g[r][q]=!wall(r,q);if(g[r][q])tot++}}g[13][7]=false;tot--;sc=0;eaten=0;lives=3;tick=0;msg="";done=false;place();$("mr").hidden=true;hud();draw()}
+ function hud(){$("ms").textContent="Points : "+sc+"  |  Stade "+(eaten+1);$("ml").textContent="Vies : "+"❤️".repeat(lives)}
+ function mv(o,d){const r=o.r+d[0],q=o.c+d[1];if(!wall(r,q)){o.r=r;o.c=q;return true}return false}
+ function hit(){
+  if(done||!bt.some(b=>b.r==pl.r&&b.c==pl.c))return;
+  lives--;if(lives<=0){done=true;msg="Plus de vies !"}else place();
+ }
+ function step(){
+  if(done)return;tick++;
+  if(nd&&!wall(pl.r+nd[0],pl.c+nd[1]))dir=nd;
+  if(dir)mv(pl,dir);
+  if(g[pl.r][pl.c]){g[pl.r][pl.c]=false;eaten++;sc+=10;if(eaten>=tot){done=true;msg="Bravo, tout est mangé !"}}
+  hit();
+  if(!done&&tick%3){bt.forEach(b=>{let o=Object.values(D).filter(d=>!wall(b.r+d[0],b.c+d[1])),k=o.filter(d=>!b.d||d[0]!=-b.d[0]||d[1]!=-b.d[1]);if(!k.length)k=o;b.d=k[Math.random()*k.length|0];mv(b,b.d)});hit()}
+  hud();draw();if(done)$("mr").hidden=false;
+ }
+ function draw(){
+  x.fillStyle="#140808";x.fillRect(0,0,360,360);
+  for(let r=0;r<R;r++)for(let q=0;q<C;q++){
+   if(wall(r,q)){x.fillStyle="#5e0f0a";x.strokeStyle="#ff7a1a";x.beginPath();x.roundRect(q*S+2,r*S+2,S-4,S-4,5);x.fill();x.stroke()}
+   else if(g[r][q]){x.fillStyle="#ffd9a0";x.beginPath();x.arc(q*S+12,r*S+12,3,0,7);x.fill()}
+  }
+  bt.forEach(b=>{const cx=b.c*S+12,cy=b.r*S+12;x.fillStyle="#8fd3ff";x.beginPath();x.roundRect(cx-6,cy-7,12,17,4);x.fill();x.fillRect(cx-3,cy-11,6,6);x.fillStyle="#fff";x.fillRect(cx-3,cy-13,6,3);x.fillStyle="#000";x.fillRect(cx-4,cy-2,2,3);x.fillRect(cx+2,cy-2,2,3)});
+  const cx=pl.c*S+12,cy=pl.r*S+12;
+  x.fillStyle="#f3e3b5";x.beginPath();x.roundRect(cx-8,cy-6,16,16,4);x.fill();
+  x.fillStyle=LV[eaten%5].c;x.fillRect(cx-9,cy-10,18,5);
+  x.fillStyle="#1f7a3f";x.fillRect(cx-6,cy-1,12,7);
+  x.fillStyle="#000";x.fillRect(cx-4,cy-5,2,2);x.fillRect(cx+2,cy-5,2,2);
+  if(done){x.fillStyle="#000b";x.fillRect(0,140,360,80);x.fillStyle="#ff7a1a";x.font="900 26px Impact";x.textAlign="center";x.fillText(msg,180,190);x.textAlign="left"}
+ }
+ const keys={ArrowUp:"u",KeyW:"u",ArrowDown:"d",KeyS:"d",ArrowLeft:"l",KeyA:"l",ArrowRight:"r",KeyD:"r"};
+ const kd=e=>{if(keys[e.code]){e.preventDefault();nd=D[keys[e.code]]}};
+ document.addEventListener("keydown",kd);
+ document.querySelectorAll(".pad button").forEach(b=>b.onpointerdown=e=>{e.preventDefault();nd=D[b.dataset.d]});
+ $("mr").onclick=reset;
+ timer=setInterval(step,140);
+ stop=()=>{clearInterval(timer);document.removeEventListener("keydown",kd)};
+ reset();
+}
+</script>
+</body></html>
